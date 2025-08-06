@@ -22,7 +22,7 @@
 	        "default_title": "__MSG_browserbutton__"	  
   },
   "background": {
-    "page": "background.html"
+    "page": "../../core/background.html"
   },
   "web_accessible_resources": [
     "images/arrow.png",
@@ -38,13 +38,13 @@
     {
       "matches": ["*://*/*"],
       "exclude_matches": ["*://*.stefanvd.net/project/ambient-aurea/browser/options.html"],
-      "js": ["js/constants.js","js/content.js"],
+      "js": ["../../core/js/constants.js","../../core/js/content.js"],
       "css" : ["css/aa.css"],
       "run_at": "document_end"
     },
     {
     "matches": ["*://*.stefanvd.net/project/ambient-aurea/browser/options.html"],
-    "js": ["js/constants.js","js/options.js"],
+    "js": ["../../core/js/constants.js","js/options.js"],
     "run_at": "document_end"
     }
   ],

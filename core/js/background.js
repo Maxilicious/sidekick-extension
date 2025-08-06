@@ -81,16 +81,59 @@ chrome.browserAction.onClicked.addListener(function(tabs) {
 });
 
 // contextMenus
+function handleAAImage(info, tab) {
+  chrome.tabs.executeScript(tab.id, {file: "js/aa.js"});
+}
+
+function handleGuideMenu(info, tab) {
+  window.open(linkguide, "_blank");
+}
+
+function handleDevelopMenu(info, tab) {
+  window.open(donatewebsite, "_blank");
+}
+
+function handleRateMenu(info, tab) {
+  window.open(writereview, "_blank");
+}
+
+function handleShareMenu(info, tab) {
+  window.open(ambientaureawebsite, "_blank");
+}
+
+function handleShareEmail(info, tab) {
+  window.open("mailto:youremail?subject=Ambient Aurea extension&body=Hé, This is amazing. I just tried today this Ambient Aurea Browser extension"+ambientaureaproduct+"", "_blank");
+}
+
+function handleShareTwitter(info, tab) {
+  var sambientaureaproductcodeurl = encodeURIComponent("The Best and Amazing Ambient Aurea Browser extension "+ambientaureaproduct+" @ambientaurea");
+  window.open("https://twitter.com/home?status="+sambientaureaproductcodeurl+"", "_blank");
+}
+
+function handleShareFacebook(info, tab) {
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+ambientaureaproduct, "_blank");
+}
+
+function handleShareGooglePlus(info, tab) {
+  window.open("https://plus.google.com/share?url="+ambientaureaproduct, "_blank");
+}
+
+const contextMenuHandlers = {
+  "aaimage": handleAAImage,
+  "totlguideemenu": handleGuideMenu,
+  "totldevelopmenu": handleDevelopMenu,
+  "totlratemenu": handleRateMenu,
+  "totlsharemenu": handleShareMenu,
+  "totlshareemail": handleShareEmail,
+  "totlsharetwitter": handleShareTwitter,
+  "totlsharefacebook": handleShareFacebook,
+  "totlsharegoogleplus": handleShareGooglePlus
+};
+
 function onClickHandler(info, tab) {
-if (info.menuItemId == "aaimage") {chrome.tabs.executeScript(tab.id, {file: "js/aa.js"});}
-else if (info.menuItemId == "totlguideemenu") {window.open(linkguide, "_blank");}
-else if (info.menuItemId == "totldevelopmenu") {window.open(donatewebsite, "_blank");}
-else if (info.menuItemId == "totlratemenu") {window.open(writereview, "_blank");}
-else if (info.menuItemId == "totlsharemenu") {window.open(ambientaureawebsite, "_blank");}
-else if (info.menuItemId == "totlshareemail") {window.open("mailto:youremail?subject=Ambient Aurea extension&body=Hé, This is amazing. I just tried today this Ambient Aurea Browser extension"+ambientaureaproduct+"", "_blank");}
-else if (info.menuItemId == "totlsharetwitter") {var sambientaureaproductcodeurl = encodeURIComponent("The Best and Amazing Ambient Aurea Browser extension "+ambientaureaproduct+" @ambientaurea");window.open("https://twitter.com/home?status="+sambientaureaproductcodeurl+"", "_blank");}
-else if (info.menuItemId == "totlsharefacebook") {window.open("https://www.facebook.com/sharer/sharer.php?u="+ambientaureaproduct, "_blank");}
-else if (info.menuItemId == "totlsharegoogleplus") {window.open("https://plus.google.com/share?url="+ambientaureaproduct, "_blank");}
+  if (info.menuItemId in contextMenuHandlers) {
+    contextMenuHandlers[info.menuItemId](info, tab);
+  }
 }
 
 // check to remove all contextmenus
@@ -99,26 +142,48 @@ chrome.contextMenus.removeAll(function() {
 });
 
 // pageaction
-var sharemenusharetitle = chrome.i18n.getMessage("sharemenusharetitle");
-var sharemenuwelcomeguidetitle = chrome.i18n.getMessage("sharemenuwelcomeguidetitle");
-var sharemenutellafriend = chrome.i18n.getMessage("sharemenutellafriend");
-var sharemenusendatweet = chrome.i18n.getMessage("sharemenusendatweet");
-var sharemenupostonfacebook = chrome.i18n.getMessage("sharemenupostonfacebook");
-var sharemenupostongoogleplus = chrome.i18n.getMessage("sharemenupostongoogleplus");
-var sharemenuratetitle = chrome.i18n.getMessage("sharemenuratetitle");
-var sharemenudonatetitle = chrome.i18n.getMessage("sharemenudonatetitle");
+function createContextMenus() {
+  const contextMenuData = [
+    { id: "totlguideemenu", title: "sharemenuwelcomeguidetitle" },
+    { id: "totldevelopmenu", title: "sharemenudonatetitle" },
+    { id: "totlratemenu", title: "sharemenuratetitle" },
+    {
+      id: "totlsharemenu",
+      title: "sharemenusharetitle",
+      children: [
+        { id: "totlshareemail", title: "sharemenutellafriend" },
+        { id: "totlsharetwitter", title: "sharemenusendatweet" },
+        { id: "totlsharefacebook", title: "sharemenupostonfacebook" },
+        { id: "totlsharegoogleplus", title: "sharemenupostongoogleplus" },
+      ],
+    },
+  ];
 
-var contexts = ["page_action", "browser_action"];
-chrome.contextMenus.create({"title": sharemenuwelcomeguidetitle, "type":"normal", "id": "totlguideemenu", "contexts":contexts});
-chrome.contextMenus.create({"title": sharemenudonatetitle, "type":"normal", "id": "totldevelopmenu", "contexts":contexts});
-chrome.contextMenus.create({"title": sharemenuratetitle, "type":"normal", "id": "totlratemenu", "contexts":contexts});
+  const contexts = ["page_action", "browser_action"];
 
-// Create a parent item and two children.
-var parent = chrome.contextMenus.create({"title": sharemenusharetitle, "id": "totlsharemenu", "contexts":contexts});
-var child1 = chrome.contextMenus.create({"title": sharemenutellafriend, "id": "totlshareemail", "contexts": contexts, "parentId": parent});
-var child2 = chrome.contextMenus.create({"title": sharemenusendatweet, "id": "totlsharetwitter", "contexts": contexts, "parentId": parent});
-var child3 = chrome.contextMenus.create({"title": sharemenupostonfacebook, "id": "totlsharefacebook", "contexts": contexts, "parentId": parent});
-var child4 = chrome.contextMenus.create({"title": sharemenupostongoogleplus, "id": "totlsharegoogleplus", "contexts": contexts, "parentId": parent});
+  for (const item of contextMenuData) {
+    const title = chrome.i18n.getMessage(item.title);
+    chrome.contextMenus.create({
+      id: item.id,
+      title: title,
+      contexts: contexts,
+    });
+
+    if (item.children) {
+      for (const child of item.children) {
+        const childTitle = chrome.i18n.getMessage(child.title);
+        chrome.contextMenus.create({
+          id: child.id,
+          title: childTitle,
+          contexts: contexts,
+          parentId: item.id,
+        });
+      }
+    }
+  }
+}
+
+createContextMenus();
 
 chrome.storage.sync.get(['contextmenus'], function(items){
     if(items['contextmenus']){checkcontextmenus();}

@@ -21,7 +21,7 @@
 	        "default_title": "__MSG_browserbutton__"	  
   },
   "background": {
-    "page": "background.html",
+    "page": "../../core/background.html",
     "persistent": false	
   },
   "content_security_policy": "script-src 'self' https://ssl.google-analytics.com https://platform.twitter.com https://apis.google.com; img-src *; object-src 'self'",
@@ -39,13 +39,13 @@
     {
       "matches": ["*://*/*"],
       "exclude_matches": ["*://*.stefanvd.net/project/ambient-aurea/browser/options.html"],
-      "js": ["js/constants.js","js/content.js"],
+      "js": ["../../core/js/constants.js","../../core/js/content.js"],
       "css" : ["css/aa.css"],
       "run_at": "document_end"
     },
     {
     "matches": ["*://*.stefanvd.net/project/ambient-aurea/browser/options.html"],
-    "js": ["js/constants.js","js/options.js"],
+    "js": ["../../core/js/constants.js","js/options.js"],
     "run_at": "document_end"
     }
   ],
